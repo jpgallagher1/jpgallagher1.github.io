@@ -1,0 +1,12 @@
+- institution: "University of California, Merced"
+  role: "Teaching Assistant"
+  courses:
+    - { course: "MATH 131, Numerical Methods for Scientists and Engineers", term: "Fall 2025, Spring 2026, Fall 2026" }
+    - { course: "MATH 005, Preparatory Calculus", term: "Summer 2026" }
+    - { course: "MATH 32, Probability and Statistics", term: "Summer 2025" }
+    - { course: "MATH 141, Linear Analysis", term: "Spring 2025" }
+    - { course: "MATH 023, Vector Calculus", term: "Fall 2024" }
+- institution: "San Francisco State University"
+  role: "Instructor"
+  courses:
+    - { course: "Mathematics for Elementary Statistics", term: "Fall 2020" }

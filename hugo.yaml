@@ -1,0 +1,42 @@
+baseURL: "https://jpgallagher1.github.io/"
+title: "John P. Gallagher"
+locale: en-us
+enableRobotsTXT: false
+disableKinds: [taxonomy, term, rss, section]
+
+params:
+  author: "John P. Gallagher"
+  description: "John P. Gallagher is a Ph.D. student in applied mathematics at the University of California, Merced, studying numerical integrators for Hamiltonian Monte Carlo."
+  role: "Third-year Ph.D. student in Applied Mathematics"
+  institution: "University of California, Merced"
+  advisor: "Dr. Andy Wan"
+  tagline: "I study numerical integrators to make Hamiltonian Monte Carlo more efficient."
+  email: "johngallagher@ucmerced.edu"
+  photo: "images/photo.jpg"
+  # cv: "files/cv.pdf"      # to show your CV, add the PDF at this path in static/ and remove the first "#" here and in the menu
+  github: "https://github.com/jpgallagher1"
+  interests:
+    - "Hamiltonian Monte Carlo"
+    - "High-dimensional Bayesian inference"
+    - "Structure-preserving numerical methods"
+    - "Scientific machine learning"
+    - "High-performance computing"
+    - "Randomized linear algebra"
+  outside: "Outside of mathematics, I enjoy distance running, cooking, journaling, and playing chess. I speak English and Mandarin Chinese."
+  mysite:
+    credit: true      # footer credit line; set to false to remove it
+    discovery: true   # invisible marker and structured data; set to false to remove them
+
+menu:
+  main:
+    - { name: "Research", url: "#research", weight: 10 }
+    - { name: "Projects", url: "#projects", weight: 20 }
+    - { name: "Talks", url: "#talks", weight: 30 }
+    - { name: "Teaching", url: "#teaching", weight: 40 }
+    # - { name: "CV", url: "files/cv.pdf", weight: 50 }
+    - { name: "Contact", url: "#contact", weight: 60 }
+
+markup:
+  goldmark:
+    renderer:
+      unsafe: true

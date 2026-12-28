@@ -1,0 +1,16 @@
+# One entry per paper.
+# status: published | accepted | revise and resubmit | under review | working paper | work in progress
+# Entries appear under "Ongoing Research"; past: true lists one under "Past Research" instead. Only "title" is required.
+- title: "Scalable Conservative Hamiltonian Monte Carlo Methods"
+  authors: ["John P. Gallagher", "Andy Wan"]
+- title: "On a topological Erdős similarity problem"
+  authors: ["John P. Gallagher", "Chun-Kit Lai", "Eric Weber"]
+  year: "2023"
+  date: "2023-06"
+  status: "published"
+  past: true
+  venue: "Bulletin of the London Mathematical Society"
+  details: "55(3), 1104–1119"
+  link: "https://doi.org/10.1112/blms.12776"
+  pdf: ""
+  abstract: ""

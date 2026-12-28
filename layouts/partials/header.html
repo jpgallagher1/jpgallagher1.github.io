@@ -1,0 +1,7 @@
+{{ $home := site.Home.RelPermalink -}}
+<header class="site-header">
+  <a class="site-title" href="{{ $home }}">{{ site.Title }}</a>
+  <nav aria-label="Main"><ul>
+    {{ range site.Menus.main }}<li>{{ if hasPrefix .URL "#" }}<a href="{{ $home }}{{ .URL }}">{{ .Name }}</a>{{ else }}<a href="{{ .URL | relURL }}" target="_blank" rel="noopener">{{ .Name }}</a>{{ end }}</li>
+    {{ end }}</ul></nav>
+</header>

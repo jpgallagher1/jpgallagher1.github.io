@@ -1,7 +1,11 @@
-## Built on Github Pages
+# jpgallagher1.github.io
 
-I built this website using a mixture of templates, and then customized it.  I'm constantly updating, and tweaking it.
+The personal website of John P. Gallagher, built with [Hugo](https://gohugo.io) and published with GitHub Pages at <https://jpgallagher1.github.io/>.
 
-Some of the themes that I used:  
-- [Carte-Noire](https://jekyllthemes.io/theme/carte-noire), for my blog
-- [Creative](https://jekyllthemes.io/theme/creative-theme-jekyll), for my website
+- Content: `content/_index.md` (biography) and the files in `data/`
+- Settings: `hugo.yaml`
+- How to make changes: [UPDATING.md](UPDATING.md)
+
+To preview on your own computer, run `hugo server` in this folder and open <http://localhost:1313/>.
+
+The previous site is kept on the `archive/old-site` branch. The page structure and the two icons follow the [Nocturne](https://github.com/tiennm99/nocturne) theme (Apache-2.0); the typeface is Geist (its licence is in `assets/fonts/`).

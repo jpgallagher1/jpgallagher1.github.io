@@ -1,0 +1,87 @@
+{{ define "main" }}
+{{ $p := site.Params }}
+<section class="hero">
+  {{ template "bg" (dict "name" "phase" "side" "right") }}
+  <div class="hero-text">
+    <img class="avatar" src="{{ $p.photo | relURL }}" width="520" height="647" alt="{{ site.Title }}">
+    <h1>{{ site.Title }}</h1>
+    <p class="role">{{ $p.role }}<br>{{ $p.institution }}<br>Advisor: {{ $p.advisor }}</p>
+    <p class="tagline">{{ $p.tagline }}</p>
+    <div class="bio">{{ .Content }}</div>
+    <ul class="buttons">
+      {{ with $p.cv }}<li><a href="{{ . | relURL }}" target="_blank" rel="noopener">CV (PDF)</a></li>{{ end }}
+      <li><a href="{{ $p.github }}" target="_blank" rel="noopener">{{ (resources.Get "icons/github.svg").Content | safeHTML }}GitHub</a></li>
+      <li><a href="mailto:{{ $p.email }}">{{ (resources.Get "icons/mail.svg").Content | safeHTML }}Email</a></li>
+    </ul>
+  </div>
+</section>
+
+<section id="research"><h2>Research</h2>
+  <ul class="tags" aria-label="Research interests">{{ range $p.interests }}<li>{{ . }}</li>{{ end }}</ul>
+  {{ $papers := sort hugo.Data.papers "date" "desc" }}{{ $past := where $papers "past" true }}
+  {{ with where $papers "past" "ne" true }}<h3 class="group">Ongoing Research</h3>{{ template "papers" . }}{{ end }}
+  {{ with $past }}<h3 class="group">Past Research</h3>{{ template "papers" . }}{{ end }}
+</section>
+
+{{ with hugo.Data.projects }}<section id="projects"><h2>Projects</h2>
+  <ul class="cards">{{ range . }}{{ $alt := .alt }}<li{{ if .image }} class="pictured"{{ end }}>
+    {{ with .image }}<img src="{{ . | relURL }}" width="640" height="360" loading="lazy" alt="{{ $alt }}">{{ end }}
+    <div><h3>{{ .name }}</h3>
+    {{ $when := .when }}{{ with .course }}<p>{{ with $when }}{{ . }} · {{ end }}{{ . }}</p>{{ end }}
+    {{ with .description }}<p>{{ . }}</p>{{ end }}
+    {{ with .credit }}<p>{{ . }}</p>{{ end }}
+    {{ with .tags }}<ul class="tags">{{ range . }}<li>{{ . }}</li>{{ end }}</ul>{{ end }}
+    {{ $project := .name }}{{ with .links }}<ul class="card-links">{{ range . }}<li><a href="{{ .url }}" target="_blank" rel="noopener" aria-label="{{ .name }}: {{ $project }}">{{ if eq .name "GitHub" }}{{ (resources.Get "icons/github.svg").Content | safeHTML }}{{ end }}{{ .name }}</a></li>{{ end }}</ul>{{ end }}</div>
+  </li>{{ end }}</ul>
+</section>{{ end }}
+
+{{ with hugo.Data.talks }}<section id="talks">{{ template "bg" (dict "name" "fourpeaks" "side" "right") }}<h2>Talks and posters</h2>
+  <ul class="entries">{{ range sort . "date" "desc" }}{{ $o := partial "others.html" . }}{{ $j := "" }}{{ if $o }}{{ $j = printf "Joint work with %s." $o }}{{ end }}{{ with .presenter }}{{ $j = printf "%s %s." $j . }}{{ end }}
+    {{ partial "entry.html" (dict "title" .title "meta" (slice .kind .when) "text" (slice .venue $j)) }}{{ end }}
+  </ul>
+</section>{{ end }}
+
+{{ with hugo.Data.writing }}<section id="writing"><h2>Expository Writing</h2>
+  <ul class="entries">{{ range . }}{{ $href := .link }}{{ with .pdf }}{{ $href = . | relURL }}{{ end }}{{ $w := "" }}{{ with partial "others.html" . }}{{ $w = printf "With %s." . }}{{ end }}
+    {{ partial "entry.html" (dict "title" .title "href" $href "meta" (slice .when .course) "text" (slice $w .credit)) }}{{ end }}
+  </ul>
+</section>{{ end }}
+
+{{ with hugo.Data.teaching }}<section id="teaching">{{ template "bg" (dict "name" "funnel" "side" "left") }}<h2>Teaching</h2>
+  {{ range . }}<h3 class="group">{{ .role }}, {{ .institution }}</h3>
+  <dl class="rows">{{ range .courses }}<div><dt>{{ .course }}</dt><dd>{{ .term }}</dd></div>{{ end }}</dl>{{ end }}
+</section>{{ end }}
+
+{{ with hugo.Data.education }}<section id="education"><h2>Education</h2>
+  <dl class="rows">{{ range . }}<div><dt>{{ .degree }}, {{ .institution }}</dt><dd>{{ .when }}</dd></div>{{ end }}</dl>
+</section>{{ end }}
+
+{{ with hugo.Data.experience }}<section id="experience">{{ template "bg" (dict "name" "lotka_volterra" "side" "right") }}<h2>Experience</h2>
+  <ul class="entries">{{ range . }}
+    {{ partial "entry.html" (dict "title" .title "meta" (slice .place .when) "text" (slice .description)) }}{{ end }}
+  </ul>
+</section>{{ end }}
+
+{{ with hugo.Data.awards }}<section id="awards"><h2>Fellowships, grants, and awards</h2>
+  <dl class="rows">{{ range . }}<div><dt>{{ .title }}{{ with .description }}<span>{{ . }}</span>{{ end }}</dt><dd>{{ .when }}</dd></div>{{ end }}</dl>
+</section>{{ end }}
+
+{{ with hugo.Data.news }}<section id="news"><h2>News</h2>
+  <ul class="entries">{{ range first 8 . }}<li><p class="meta">{{ .when }}</p><p>{{ .text }}</p></li>{{ end }}</ul>
+</section>{{ end }}
+
+<section id="contact"><h2>Contact</h2>
+  <p><a href="mailto:{{ $p.email }}">{{ $p.email }}</a></p>
+  {{ with $p.outside }}<p>{{ . }}</p>{{ end }}
+</section>
+{{ end }}
+
+{{/* Background art: decorative, so hidden from screen readers. Styled under .bg in style.css. */}}
+{{ define "bg" }}<img class="bg bg-{{ .side }} bg-{{ .name }}" src="{{ printf "images/%s.svg" .name | relURL }}" alt="" aria-hidden="true"{{ if ne .name "phase" }} loading="lazy"{{ end }}>{{ end }}
+
+{{ define "papers" }}<ul class="entries">{{ range . }}
+    {{ $meta := slice }}{{ with .status }}{{ $meta = $meta | append (strings.FirstUpper .) }}{{ end }}{{ with .year }}{{ $meta = $meta | append . }}{{ end }}
+    {{ $href := .link }}{{ with .pdf }}{{ $href = . | relURL }}{{ end }}
+    {{ $venue := "" }}{{ with .venue }}{{ $venue = printf "<em>%s</em>" . }}{{ end }}{{ with .details }}{{ $venue = printf "%s %s" $venue . }}{{ end }}
+    {{ partial "entry.html" (dict "level" 4 "title" .title "href" $href "meta" $meta "text" (slice (delimit (.authors | default slice) ", ") $venue .abstract)) }}{{ end }}
+  </ul>{{ end }}

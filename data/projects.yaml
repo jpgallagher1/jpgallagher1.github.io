@@ -1,0 +1,14 @@
+# Only "name" is required. Add as many links as you like: - { name: "GitHub", url: "https://..." }
+- name: "JAX framework for Conservative Hamiltonian Monte Carlo"
+  description: "I built a modular sampler to compare leapfrog with implicit methods such as the average vector field integrator, using fixed-point iteration, Anderson acceleration, Newton’s method, and Newton Krylov methods to solve the implicit equations."
+  tags: ["JAX"]
+  image: "images/banana.svg"
+  alt: "Hamiltonian trajectories on a banana-shaped target distribution"
+  links:
+    - { name: "GitHub", url: "https://github.com/jpgallagher1/HMC-Research" }
+- name: "Diffusion Generative Model on Fashion MNIST"
+  course: "MATH 282, Statistical and Machine Learning, UC Merced"
+  when: "December 2025"
+  credit: "Adapted from a notebook by Winnie Xu."
+  links:
+    - { name: "Colab notebook", url: "https://colab.research.google.com/drive/1I4yD4VVM0-SuvGGkqUu7X1ct2M0g4znE" }
