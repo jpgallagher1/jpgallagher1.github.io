@@ -26,11 +26,9 @@
     <h3>{{ .title }}</h3>
     <p class="meta">{{ with .authors }}{{ delimit . ", " " and " }} · {{ end }}{{ strings.FirstUpper .status }}</p>
     {{ range .summary }}<p>{{ . | markdownify }}</p>{{ end }}
-    {{ with .questions }}<ul class="questions">{{ range . }}<li>{{ . | markdownify }}</li>{{ end }}</ul>{{ end }}
-    {{ with .background }}<p>{{ . | markdownify }}</p>{{ end }}
     {{ partial "links.html" . }}
   </article>{{ end }}
-  {{ with $p.interests }}<p class="interests">Other interests:</p><ul class="tags">{{ range . }}<li>{{ . }}</li>{{ end }}</ul>{{ end }}
+  {{ with $p.interests }}<p class="interests">Research interests:</p><ul class="tags">{{ range . }}<li>{{ . }}</li>{{ end }}</ul>{{ end }}
   {{ with where $papers "status" "in" $done }}<h3 class="group">Publications</h3>
   <ul class="entries">{{ range . }}
     {{ $venue := "" }}{{ with .venue }}{{ $venue = printf "<em>%s</em>" . }}{{ end }}{{ with .details }}{{ $venue = printf "%s %s" $venue . }}{{ end }}{{ with .year }}{{ $venue = printf "%s (%s)" $venue . }}{{ end }}
@@ -40,18 +38,14 @@
 
 {{ with hugo.Data.projects }}<section id="projects"><h2>Software &amp; Projects</h2>
   <ul class="cards">{{ range . }}<li{{ if .image }} class="pictured"{{ end }}>
-    {{ if .image }}<figure><img src="{{ .image | relURL }}" width="{{ .width }}" height="{{ .height }}" loading="lazy" alt="{{ .alt }}">{{ with .caption }}<figcaption>{{ . }}</figcaption>{{ end }}</figure>{{ end }}
     <div><h3>{{ .name }}</h3>
-    {{ $when := .when }}{{ with .course }}<p class="meta">{{ with $when }}{{ . }} · {{ end }}{{ . }}</p>{{ end }}
-    {{ with .description }}<p>{{ . }}</p>{{ end }}
+    {{ $when := .when }}{{ with .course }}<p class="meta">{{ with $when }}{{ . }} · {{ end }}{{ . }}</p>{{ end }}</div>
+    {{ if .image }}<figure><img src="{{ .image | relURL }}" width="{{ .width }}" height="{{ .height }}" loading="lazy" alt="{{ .alt }}">{{ with .caption }}<figcaption>{{ . }}</figcaption>{{ end }}</figure>{{ end }}
+    <div>{{ with .description }}<p>{{ . }}</p>{{ end }}
     {{ with .credit }}<p>{{ . }}</p>{{ end }}
     {{ partial "links.html" . }}</div>
   </li>{{ end }}</ul>
 </section>{{ end }}
-
-<section id="writing"><h2>Writing</h2>
-  <p>I keep my course reports and expository papers on a separate page. <a href="{{ "writing/" | relURL }}">Read the list of writing</a>.</p>
-</section>
 
 {{ with hugo.Data.talks }}<section id="talks">{{ partial "bg.html" "fourpeaks" }}<h2>Talks and posters</h2>
   <ul class="entries">{{ range sort . "date" "desc" }}{{ $o := partial "others.html" . }}{{ $j := "" }}{{ if $o }}{{ $j = printf "Joint work with %s." $o }}{{ end }}{{ with .presenter }}{{ $j = printf "%s %s." $j . }}{{ end }}
@@ -60,12 +54,21 @@
   </ul>
 </section>{{ end }}
 
+{{ with hugo.Data.writing }}<section id="writing"><h2>Expository Writing</h2>
+  <ul class="entries">{{ range . }}{{ $w := "" }}{{ with partial "others.html" . }}{{ $w = printf "With %s." . }}{{ end }}
+    {{ partial "entry.html" (dict "title" .title "href" (partial "href.html" .) "meta" (slice .when .course) "text" (slice $w .credit)) }}{{ end }}
+  </ul>
+</section>{{ end }}
+
 {{ with $p.teaching }}<section id="teaching"><h2>Teaching</h2>
-  <p class="prose">{{ . }}{{ with $p.cv }} My <a href="{{ . | relURL }}" target="_blank" rel="noopener">CV (PDF)</a> lists each course, along with my education, employment, service, and awards.{{ end }}</p>
+  <p class="prose">{{ . }}{{ with $p.cv }} The full list is in my <a href="{{ . | relURL }}" target="_blank" rel="noopener">CV (PDF)</a>.{{ end }}</p>
 </section>{{ end }}
 
 <section id="contact"><h2>Contact</h2>
   <p><a href="mailto:{{ $p.email }}">{{ $p.email }}</a></p>
-  {{ with $p.outside }}<p class="prose">{{ . }}</p>{{ end }}
 </section>
+
+{{ with $p.hobbies }}<section id="hobbies"><h2>Hobbies</h2>
+  <p class="prose">{{ . }}</p>
+</section>{{ end }}
 {{ end }}

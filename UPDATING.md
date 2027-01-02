@@ -5,10 +5,10 @@ You can make every change below on github.com: open the file, click the pencil, 
 | To change | Edit |
 |---|---|
 | Biography | `content/_index.md` |
-| Title, opening sentence, email, profile links, teaching summary, personal note | `hugo.yaml`, under `params` |
+| Title, opening sentence, email, profile links, teaching summary, hobbies | `hugo.yaml`, under `params` |
 | Current research and publications | `data/papers.yaml` |
 | Software and projects | `data/projects.yaml` |
-| Writing page | `data/writing.yaml` |
+| Writing titles and page | `data/writing.yaml` |
 | Talks and posters | `data/talks.yaml` |
 | Photo | replace `static/images/photo.jpg`, keeping the same name |
 
@@ -31,7 +31,7 @@ Upload the PDF to `static/files/`, then add an entry to `data/papers.yaml`:
   abstract: "One paragraph."
 ```
 
-`status` can be `ongoing research`, `working paper`, `under review`, `revise and resubmit`, `accepted`, or `published`. Accepted and published papers appear under "Publications"; everything else appears above them as current research, where it can also have a `summary`, `questions`, `background`, and `links`. When a paper is published, change `status` and fill in `year`, `venue`, `details`, and `link`.
+`status` can be `ongoing research`, `working paper`, `under review`, `revise and resubmit`, `accepted`, or `published`. Accepted and published papers appear under "Publications"; everything else appears above them as current research, where it can also have a `summary` and `links`. When a paper is published, change `status` and fill in `year`, `venue`, `details`, and `link`.
 
 ## Replace your CV
 

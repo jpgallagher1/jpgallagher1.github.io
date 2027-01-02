@@ -10,7 +10,7 @@ params:
   role: "Third-year Ph.D. student in Applied Mathematics"
   institution: "University of California, Merced"
   advisor: "Dr. Andy Wan"
-  tagline: "I develop numerical methods for efficient sampling from high-dimensional probability distributions."
+  tagline: "I study numerical integrators to make Hamiltonian Monte Carlo more efficient."
   # seeking: "I’m seeking a Summer 2027 research internship in numerical methods, probabilistic inference, or scientific machine learning."   # remove the first "#" to show this after the biography
   email: "johngallagher@ucmerced.edu"
   photo: "images/photo.jpg"
@@ -18,12 +18,16 @@ params:
   github: "https://github.com/jpgallagher1"
   # scholar: ""      # Google Scholar profile address
   # linkedin: "https://www.linkedin.com/in/john-gallagher-7348b163"   # from the 2022 site; check it, then remove the first "#"
-  interests:         # shown as "Other interests" under the current research
+  interests:         # shown under the current research
+    - "Hamiltonian Monte Carlo"
+    - "High-dimensional Bayesian inference"
+    - "Structure-preserving numerical methods"
     - "Scientific machine learning"
     - "High-performance computing"
     - "Randomized linear algebra"
-  teaching: "I have been a teaching assistant at UC Merced since Fall 2024, leading discussion sections and holding office hours for courses from vector calculus to numerical methods. In Fall 2020 I taught Mathematics for Elementary Statistics at San Francisco State University."
-  outside: "Outside of mathematics, I enjoy distance running, cooking, journaling, and playing chess. I speak English and Mandarin Chinese."
+    - "Uncertainty quantification"
+  teaching: "At UC Merced I lead discussion sections, help develop course material, grade, and hold office hours. So far I have been a teaching assistant for Numerical Methods for Scientists and Engineers, Preparatory Calculus, Probability and Statistics, Linear Analysis, and Vector Calculus. Before that, I taught Mathematics for Elementary Statistics at San Francisco State University."
+  hobbies: "Outside of mathematics, I enjoy distance running, cooking, journaling, and playing chess. I speak English and Mandarin Chinese."
   mysite:
     credit: true      # footer credit line; set to false to remove it
     discovery: true   # invisible marker and structured data; set to false to remove them

@@ -1,5 +1,5 @@
 ---
-title: "Writing"
-description: "Course reports and expository papers by John P. Gallagher."
+title: "Expository Writing"
+description: "Expository writing by John P. Gallagher, mostly final projects from graduate coursework."
 layout: writing
 ---
