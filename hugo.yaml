@@ -10,7 +10,7 @@ params:
   role: "Third-year Ph.D. student in Applied Mathematics"
   institution: "University of California, Merced"
   advisor: "Dr. Andy Wan"
-  tagline: "I study numerical integrators to make Hamiltonian Monte Carlo more efficient."
+  tagline: "I develop numerical methods for high-dimensional probabilistic inference and scientific computing."
   # seeking: "I’m seeking a Summer 2027 research internship in numerical methods, probabilistic inference, or scientific machine learning."   # remove the first "#" to show this after the biography
   email: "johngallagher@ucmerced.edu"
   photo: "images/photo.jpg"
