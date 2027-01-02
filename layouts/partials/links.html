@@ -1,0 +1,2 @@
+{{- $title := .title | default .name -}}
+{{ with .links }}<ul class="card-links">{{ range . }}<li><a href="{{ .url }}" target="_blank" rel="noopener" aria-label="{{ .name }}: {{ $title }}">{{ if in .url "//github.com/" }}{{ (resources.Get "icons/github.svg").Content | safeHTML }}{{ end }}{{ .name }}</a></li>{{ end }}</ul>{{ end }}

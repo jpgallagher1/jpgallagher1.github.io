@@ -1,0 +1,2 @@
+{{- /* Where a title links to: its PDF in static/ if there is one, otherwise its web address. */ -}}
+{{- $href := .link -}}{{- with .pdf -}}{{- $href = . | relURL -}}{{- end -}}{{- return $href -}}

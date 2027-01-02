@@ -1,3 +1,4 @@
+# Slides or a poster: put the PDF in static/files/ and add a line such as  slides: "files/2026-siam-ncc-slides.pdf"  or  poster: "files/..."
 - title: "Scalable Conservative Hamiltonian Monte Carlo"
   kind: "Talk"
   authors: ["John P. Gallagher", "Andy T. S. Wan"]

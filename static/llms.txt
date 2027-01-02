@@ -1,7 +1,9 @@
 # John P. Gallagher
 
-> Third-year Ph.D. student in Applied Mathematics at the University of California, Merced, advised by Dr. Andy Wan. Studies numerical integrators for Hamiltonian Monte Carlo.
+> Third-year Ph.D. student in Applied Mathematics at the University of California, Merced, advised by Dr. Andy Wan. Develops numerical methods for efficient sampling from high-dimensional probability distributions, including conservative integrators for Hamiltonian Monte Carlo.
 
-- [Home page](https://jpgallagher1.github.io/): biography, research, talks, writing, teaching, and experience
+- [Home page](https://jpgallagher1.github.io/): introduction, research, software, talks, and teaching
 - [Research and publications](https://jpgallagher1.github.io/#research)
-- [Contact](https://jpgallagher1.github.io/#contact)
+- [Software and projects](https://jpgallagher1.github.io/#projects)
+- [Writing](https://jpgallagher1.github.io/writing/): course reports and expository papers
+- [CV (PDF)](https://jpgallagher1.github.io/files/John_Gallagher_CV_Fall_2026.pdf)

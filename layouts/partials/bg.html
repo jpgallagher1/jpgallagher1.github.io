@@ -1,0 +1,2 @@
+{{- /* Background art, named after its file in static/images. Decorative, so hidden from screen readers. Styled under .bg in style.css. */ -}}
+<img class="bg bg-{{ . }}" src="{{ printf "images/%s.svg" . | relURL }}" alt="" aria-hidden="true"{{ if ne . "phase" }} loading="lazy"{{ end }}>

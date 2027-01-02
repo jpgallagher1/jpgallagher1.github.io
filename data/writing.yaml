@@ -1,15 +1,18 @@
-# Course papers and other expository writing. To link a title, add "link" with a web address, or put a PDF in static/files/ and its path in "pdf". "credit" is an optional line shown underneath.
+# Course reports and other expository writing, shown on the Writing page. "featured: true" lists an entry first; the rest go under "Archive". To link a title, add "link" with a web address, or put a PDF in static/files/ and its path in "pdf". "credit" is an optional line shown underneath.
 - title: "ODE Parameter Estimation and Uncertainty Quantification using Hamiltonian Monte Carlo Methods"
+  featured: true
   course: "PHYS 281, Computational Physics, UC Merced"
   when: "December 2026"
   pdf: ""
 - title: "Expected Behavior of Random Walks: Parameter Estimation of the Advection Diffusion Equation"
+  featured: true
   course: "MATH 222, Partial Differential Equations, UC Merced"
   when: "December 2025"
   pdf: ""
 - title: "Symplectic Integrators: Motivations, Some Theory and Implementations"
+  featured: true
   course: "MATH 231, Numerical Methods for Differential Equations, UC Merced"
-  when: "May 2024"
+  when: "May 2025"
   pdf: ""
 - title: "Convex Sets, Functions, and the Mean Value Theorem"
   course: "MATH 770, Real Analysis in Several Variables, San Francisco State University"

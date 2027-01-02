@@ -10,18 +10,19 @@ params:
   role: "Third-year Ph.D. student in Applied Mathematics"
   institution: "University of California, Merced"
   advisor: "Dr. Andy Wan"
-  tagline: "I study numerical integrators to make Hamiltonian Monte Carlo more efficient."
+  tagline: "I develop numerical methods for efficient sampling from high-dimensional probability distributions."
+  # seeking: "I’m seeking a Summer 2027 research internship in numerical methods, probabilistic inference, or scientific machine learning."   # remove the first "#" to show this after the biography
   email: "johngallagher@ucmerced.edu"
   photo: "images/photo.jpg"
-  # cv: "files/cv.pdf"      # to show your CV, add the PDF at this path in static/ and remove the first "#" here and in the menu
+  cv: "files/John_Gallagher_CV_Fall_2026.pdf"   # in static/; the CV links in the menu, biography and Teaching all use this line
   github: "https://github.com/jpgallagher1"
-  interests:
-    - "Hamiltonian Monte Carlo"
-    - "High-dimensional Bayesian inference"
-    - "Structure-preserving numerical methods"
+  # scholar: ""      # Google Scholar profile address
+  # linkedin: "https://www.linkedin.com/in/john-gallagher-7348b163"   # from the 2022 site; check it, then remove the first "#"
+  interests:         # shown as "Other interests" under the current research
     - "Scientific machine learning"
     - "High-performance computing"
     - "Randomized linear algebra"
+  teaching: "I have been a teaching assistant at UC Merced since Fall 2024, leading discussion sections and holding office hours for courses from vector calculus to numerical methods. In Fall 2020 I taught Mathematics for Elementary Statistics at San Francisco State University."
   outside: "Outside of mathematics, I enjoy distance running, cooking, journaling, and playing chess. I speak English and Mandarin Chinese."
   mysite:
     credit: true      # footer credit line; set to false to remove it
@@ -29,12 +30,12 @@ params:
 
 menu:
   main:
-    - { name: "Research", url: "#research", weight: 10 }
-    - { name: "Projects", url: "#projects", weight: 20 }
-    - { name: "Talks", url: "#talks", weight: 30 }
-    - { name: "Teaching", url: "#teaching", weight: 40 }
-    # - { name: "CV", url: "files/cv.pdf", weight: 50 }
-    - { name: "Contact", url: "#contact", weight: 60 }
+    - { name: "Home", url: "#top", weight: 10 }
+    - { name: "Research", url: "#research", weight: 20 }
+    - { name: "Software & Projects", url: "#projects", weight: 30 }
+    - { name: "Writing", url: "writing/", weight: 40 }
+    - { name: "Talks", url: "#talks", weight: 50 }
+    - { name: "CV", identifier: "cv", weight: 60 }
 
 markup:
   goldmark:

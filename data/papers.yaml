@@ -1,16 +1,24 @@
-# One entry per paper.
-# status: published | accepted | revise and resubmit | under review | working paper | work in progress
-# Entries appear under "Ongoing Research"; past: true lists one under "Past Research" instead. Only "title" is required.
+# One entry per paper. Only "title" and "status" are required.
+# "published" and "accepted" papers appear under "Publications"; any other status appears above them, as current work.
+# Current work can also have "summary" (paragraphs), "questions" (a list), "background" (one paragraph) and "links".
 - title: "Scalable Conservative Hamiltonian Monte Carlo Methods"
-  authors: ["John P. Gallagher", "Andy Wan"]
+  authors: ["John P. Gallagher", "Andy T. S. Wan"]
+  status: "ongoing research"
+  summary:
+    - "When a target distribution has widely separated scales, stability can force the leapfrog integrator to take very small steps. We study whether an implicit, energy-preserving integrator can produce more effective samples per unit of computation once we account for nonlinear solves and the cost of correcting for changes in phase-space volume."
+    - "We are investigating three questions."
+  questions:
+    - "How does posterior geometry affect the relative efficiency of leapfrog and conservative integrators?"
+    - "How does stopping an implicit solve at a finite tolerance affect sampling bias?"
+    - "Can matrix-free methods reduce the cost of implicit integration in high dimensions?"
+  background: "Geoffrey McGregor and Andy T. S. Wan introduced conservative HMC in [“Improving sampling efficacy on high-dimensional distributions with thin high-density regions using Conservative Hamiltonian Monte Carlo”](https://doi.org/10.1093/pnasnexus/pgag178), *PNAS Nexus* 5(6), pgag178 (2026). I have reproduced their p‑generalized chi and p‑Gaussian experiments with my own JAX code, and I am extending the approach to parameter estimation for differential equations."
+  links:
+    - { name: "Code", url: "https://github.com/jpgallagher1/HMC-Research" }
 - title: "On a topological Erdős similarity problem"
   authors: ["John P. Gallagher", "Chun-Kit Lai", "Eric Weber"]
   year: "2023"
   date: "2023-06"
   status: "published"
-  past: true
   venue: "Bulletin of the London Mathematical Society"
   details: "55(3), 1104–1119"
   link: "https://doi.org/10.1112/blms.12776"
-  pdf: ""
-  abstract: ""

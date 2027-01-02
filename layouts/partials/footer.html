@@ -1,4 +1,4 @@
 <footer class="site-footer">
-  <p>© {{ now.Year }} {{ site.Title }}</p>
+  <p>© {{ now.Year }} {{ site.Title }} · <a href="mailto:{{ site.Params.email }}">{{ site.Params.email }}</a></p>
   {{ if ne site.Params.mysite.credit false }}<p>Created using <a href="https://garyking.org/mysite" target="_blank" rel="noopener">GaryKing.org/mysite</a></p>{{ end }}
 </footer>

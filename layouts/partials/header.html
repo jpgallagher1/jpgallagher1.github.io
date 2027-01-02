@@ -1,7 +1,22 @@
-{{ $home := site.Home.RelPermalink -}}
+{{ $home := site.Home.RelPermalink }}{{ $here := .RelPermalink -}}
 <header class="site-header">
   <a class="site-title" href="{{ $home }}">{{ site.Title }}</a>
-  <nav aria-label="Main"><ul>
-    {{ range site.Menus.main }}<li>{{ if hasPrefix .URL "#" }}<a href="{{ $home }}{{ .URL }}">{{ .Name }}</a>{{ else }}<a href="{{ .URL | relURL }}" target="_blank" rel="noopener">{{ .Name }}</a>{{ end }}</li>
+  <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav" aria-label="Main"><ul>
+    {{ range site.Menus.main }}{{ if eq .Identifier "cv" }}{{ with site.Params.cv }}<li><a href="{{ . | relURL }}" target="_blank" rel="noopener">CV</a></li>{{ end }}
+    {{- else if hasPrefix .URL "#" }}<li><a href="{{ $home }}{{ .URL }}">{{ .Name }}</a></li>
+    {{- else }}<li><a href="{{ .URL | relURL }}"{{ if eq (relURL .URL) $here }} aria-current="page"{{ end }}>{{ .Name }}</a></li>{{ end }}
     {{ end }}</ul></nav>
 </header>
+<script>
+/* On narrow screens the menu collapses behind the button. Without JavaScript it stays open. */
+(function () {
+  var button = document.querySelector(".menu"), header = button.parentNode, nav = document.getElementById("nav");
+  function show(open) { button.setAttribute("aria-expanded", open); }
+  function isOpen() { return button.getAttribute("aria-expanded") === "true"; }
+  header.classList.add("collapsible");
+  button.addEventListener("click", function () { show(!isOpen()); });
+  nav.addEventListener("click", function (e) { if (e.target.closest("a")) show(false); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && isOpen()) { show(false); button.focus(); } });
+})();
+</script>
