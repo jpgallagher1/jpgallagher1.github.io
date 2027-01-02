@@ -1,0 +1,4 @@
+{{- /* One list entry: title, a muted line of facts, optional sentences and optional links. "level" is the heading level, 3 unless given. */ -}}
+{{- $level := .level | default 3 -}}
+<li><h{{ $level }}>{{ if .href }}<a href="{{ .href }}" target="_blank" rel="noopener">{{ .title }}</a>{{ else }}{{ .title }}{{ end }}</h{{ $level }}>
+{{ with .meta }}<p class="meta">{{ delimit . " · " }}</p>{{ end }}{{ range .text }}{{ with . }}<p>{{ . | safeHTML }}</p>{{ end }}{{ end }}{{ partial "links.html" . }}</li>

@@ -1,2 +1,5 @@
-_site/
-.sass-cache/
+/public/
+/resources/
+/_quest/
+.hugo_build.lock
+.DS_Store

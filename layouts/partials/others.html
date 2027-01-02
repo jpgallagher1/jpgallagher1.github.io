@@ -1,0 +1,1 @@
+{{- $o := complement (slice site.Title) (.authors | default slice) -}}{{- return (delimit $o ", " " and ") -}}

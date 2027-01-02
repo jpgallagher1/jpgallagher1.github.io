@@ -1,0 +1,47 @@
+baseURL: "https://jpgallagher1.github.io/"
+title: "John P. Gallagher"
+locale: en-us
+enableRobotsTXT: false
+disableKinds: [taxonomy, term, rss, section]
+
+params:
+  author: "John P. Gallagher"
+  description: "John P. Gallagher is a Ph.D. student in applied mathematics at the University of California, Merced, studying numerical integrators for Hamiltonian Monte Carlo."
+  role: "Third-year Ph.D. student in Applied Mathematics"
+  institution: "University of California, Merced"
+  advisor: "Dr. Andy Wan"
+  tagline: "I develop numerical methods for high-dimensional probabilistic inference and scientific computing."
+  # seeking: "I’m seeking a Summer 2027 research internship in numerical methods, probabilistic inference, or scientific machine learning."   # remove the first "#" to show this after the biography
+  email: "johngallagher@ucmerced.edu"
+  photo: "images/photo.jpg"
+  cv: "files/John_Gallagher_CV_Fall_2026.pdf"   # in static/; the CV links in the menu, biography and Teaching all use this line
+  github: "https://github.com/jpgallagher1"
+  # scholar: ""      # Google Scholar profile address
+  # linkedin: "https://www.linkedin.com/in/john-gallagher-7348b163"   # from the 2022 site; check it, then remove the first "#"
+  interests:         # shown under the current research
+    - "Hamiltonian Monte Carlo"
+    - "High-dimensional Bayesian inference"
+    - "Structure-preserving numerical methods"
+    - "Scientific machine learning"
+    - "High-performance computing"
+    - "Randomized linear algebra"
+    - "Uncertainty quantification"
+  teaching: "At UC Merced I lead discussion sections, help develop course material, grade, and hold office hours. So far I have been a teaching assistant for Numerical Methods for Scientists and Engineers, Preparatory Calculus, Probability and Statistics, Linear Analysis, and Vector Calculus. Before that, I taught Mathematics for Elementary Statistics at San Francisco State University."
+  hobbies: "Outside of mathematics, I enjoy distance running, cooking, journaling, and playing chess. I speak English and Mandarin Chinese."
+  mysite:
+    credit: true      # footer credit line; set to false to remove it
+    discovery: true   # invisible marker and structured data; set to false to remove them
+
+menu:
+  main:
+    - { name: "Home", url: "#top", weight: 10 }
+    - { name: "Research", url: "#research", weight: 20 }
+    - { name: "Software & Projects", url: "#projects", weight: 30 }
+    - { name: "Writing", url: "writing/", weight: 40 }
+    - { name: "Talks", url: "#talks", weight: 50 }
+    - { name: "CV", identifier: "cv", weight: 60 }
+
+markup:
+  goldmark:
+    renderer:
+      unsafe: true

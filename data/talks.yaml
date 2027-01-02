@@ -1,0 +1,26 @@
+# Slides or a poster: put the PDF in static/files/ and add a line such as  slides: "files/2026-siam-ncc-slides.pdf"  or  poster: "files/..."
+- title: "Scalable Conservative Hamiltonian Monte Carlo"
+  kind: "Talk"
+  authors: ["John P. Gallagher", "Andy T. S. Wan"]
+  venue: "SIAM North and Central California Sectional Conference, University of California, Davis"
+  when: "October 26–27, 2026"
+  date: "2026-10"
+- title: "Conservative Hamiltonian Monte Carlo Methods: Theory and a Computational Example"
+  kind: "Poster"
+  authors: ["John P. Gallagher", "Andy T. S. Wan"]
+  venue: "SIAM North and Central California Sectional Conference, Lawrence Berkeley National Laboratory"
+  when: "October 27–28, 2025"
+  date: "2025-10"
+- title: "Patterns in Patterns: On an Erdős Conjecture in a Topological Setting"
+  kind: "Poster"
+  authors: ["John P. Gallagher"]
+  venue: "Harmonic Analysis, Fractals and Tilings Workshop, San Francisco State University"
+  when: "November 9–10, 2023"
+  date: "2023-11"
+- title: "On measure and topological Erdős similarity problems"
+  kind: "Talk"
+  authors: ["John P. Gallagher", "Chun-Kit Lai", "Eric Weber"]
+  presenter: "Presented by Chun-Kit Lai"
+  venue: "Joint Mathematics Meetings, AMS Special Session on Analysis and Differential Equations at Undergraduate Institutions, Boston"
+  when: "January 7, 2023"
+  date: "2023-01"

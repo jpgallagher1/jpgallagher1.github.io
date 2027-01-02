@@ -1,0 +1,11 @@
+{{ define "main" }}
+<section class="writing">{{ partial "bg.html" "funnel" }}<h1>{{ .Title }}</h1>
+  {{ with where hugo.Data.writing "featured" true }}<h2>Selected course reports</h2>{{ template "reports" . }}{{ end }}
+  {{ with where hugo.Data.writing "featured" "ne" true }}<h2>Archive</h2>{{ template "reports" . }}{{ end }}
+  <p class="back"><a href="{{ site.Home.RelPermalink }}">Back to the homepage</a></p>
+</section>
+{{ end }}
+
+{{ define "reports" }}<ul class="entries">{{ range . }}{{ $w := "" }}{{ with partial "others.html" . }}{{ $w = printf "With %s." . }}{{ end }}
+    {{ partial "entry.html" (dict "title" .title "href" (partial "href.html" .) "meta" (slice .when .course) "text" (slice $w .credit)) }}{{ end }}
+  </ul>{{ end }}

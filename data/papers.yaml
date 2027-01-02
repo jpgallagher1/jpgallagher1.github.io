@@ -1,0 +1,18 @@
+# One entry per paper. Only "title" and "status" are required.
+# "published" and "accepted" papers appear under "Publications"; any other status appears above them, as current work.
+# Current work can also have "summary" (paragraphs) and "links".
+- title: "Scalable Conservative Hamiltonian Monte Carlo Methods"
+  authors: ["John P. Gallagher", "Andy T. S. Wan"]
+  status: "ongoing research"
+  summary:
+    - "HMC uses the explicit symplectic integrator leapfrog, which exactly preserves phase space volume. However in high dimensions, or with the complex geometry of some target distributions, the approximate energy preservation can dramatically degrade the acceptance rate. [McGregor and Wan](https://doi.org/10.1093/pnasnexus/pgag178) (*PNAS Nexus*, 2026) showed that, despite the cost of an implicit solve, Conservative HMC (CHMC), which exactly preserves energy and approximately preserves phase volume, can be more efficient for generating samples than HMC. I am comparing leapfrog to the average vector field scheme using the non-linear solvers FPI, Anderson Acceleration, Newton’s method and Newton Krylov methods. I am exploring the effects of inexactly integrated, solved, or reversible trajectories on the convergence rates and bias of samples."
+  links:
+    - { name: "Code", url: "https://github.com/jpgallagher1/HMC-Research" }
+- title: "On a topological Erdős similarity problem"
+  authors: ["John P. Gallagher", "Chun-Kit Lai", "Eric Weber"]
+  year: "2023"
+  date: "2023-06"
+  status: "published"
+  venue: "Bulletin of the London Mathematical Society"
+  details: "55(3), 1104–1119"
+  link: "https://doi.org/10.1112/blms.12776"

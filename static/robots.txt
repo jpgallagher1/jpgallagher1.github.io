@@ -1,0 +1,5 @@
+# A short guide to this site for AI agents: https://jpgallagher1.github.io/llms.txt
+User-agent: *
+Allow: /
+
+Sitemap: https://jpgallagher1.github.io/sitemap.xml
